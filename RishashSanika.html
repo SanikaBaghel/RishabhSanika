@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Rishabh ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Quicksand',sans-serif;min-height:100vh;overflow:hidden;color:#4a1414;background:linear-gradient(135deg,#7f1d1d,#dc2626 45%,#991b1b);background-size:300% 300%;animation:bg 12s ease infinite}
+@keyframes bg{50%{background-position:100% 100%}}
+h1,h2{font-family:'Dancing Script',cursive;color:#b71c1c;line-height:1.15}
+h1{font-size:clamp(2.4rem,9vw,4rem)}h2{font-size:clamp(1.9rem,7vw,3rem);margin-bottom:12px}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 18px 50px;overflow-y:auto;z-index:2}
+.screen.active{display:flex;animation:in .7s ease}
+@keyframes in{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.card{background:rgba(255,246,240,.95);border-radius:26px;padding:24px;max-width:560px;width:100%;box-shadow:0 10px 40px rgba(185,28,28,.25);margin:10px 0}
+p{line-height:1.6;margin:8px 0}
+button{font-family:inherit;font-size:1.05rem;border:0;border-radius:30px;padding:12px 24px;margin:6px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#ef4444,#b91c1c);box-shadow:0 6px 18px rgba(185,28,28,.35);transition:transform .2s}
+button:hover{transform:scale(1.07)}button:active{transform:scale(.95)}
+button.alt{background:#fff;color:#b71c1c;border:2px solid #f87171;box-shadow:none}
+.msg{min-height:3em;font-weight:600;color:#991b1b;margin-top:10px;animation:pop .4s}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+#bar{position:fixed;top:0;left:0;height:6px;background:linear-gradient(90deg,#fff,#fecaca);width:0;transition:width .6s;z-index:10}
+#step{position:fixed;top:12px;left:14px;font-size:.85rem;z-index:10;color:#fff;font-weight:600}
+#music{position:fixed;top:8px;right:10px;z-index:10;padding:8px 14px;font-size:.9rem}
+.fl{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.timer{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.timer div{background:#fff;border-radius:16px;padding:10px 12px;min-width:64px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.timer b{display:block;font-size:1.6rem;color:#b71c1c}
+.opts{display:flex;flex-wrap:wrap;justify-content:center}
+iframe{width:100%;height:300px;border:0;border-radius:18px;margin-top:8px}
+.hug{font-size:5rem;display:flex;justify-content:center;align-items:center;height:130px}
+.hug span{transition:transform 1s cubic-bezier(.5,1.6,.5,1);display:inline-block}
+.hugging #b1{transform:translateX(52px) rotate(12deg) scale(1.15)}
+.hugging #b2{transform:translateX(-52px) rotate(-12deg) scale(1.15)}
+#letter{text-align:left;white-space:pre-wrap;font-size:1.05rem;min-height:200px}
+input{font-family:inherit;font-size:1.1rem;padding:12px 18px;border-radius:30px;border:2px solid #f87171;text-align:center;outline:0;max-width:100%}
+#no{position:relative}
+.toast{position:fixed;left:50%;top:60px;transform:translateX(-50%);background:#fff;padding:10px 20px;border-radius:30px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:20;animation:pop .3s;font-weight:600}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="step"></div>
+<button id="music" class="alt">🎵 Play music</button>
+
+<!-- 1 -->
+<section class="screen active"><div class="card">
+<h1>Hey Rishabh! ❤️</h1>
+<p>I made this little corner of the internet just for you. No office-y stuff, no boring slides — only cute things, silly questions and a lot of love, from Pune to Delhi. 🥰</p>
+<p>Tip: tap the 🎵 button on top for some soft music. 🌸</p>
+<button onclick="go(1)">Open your little surprise 💌</button>
+</div></section>
+
+<!-- 2 -->
+<section class="screen"><div class="card">
+<h2>Happily 2 Months Together!</h2>
+<p>💖 Our story began: <b>4 October 2026</b><br>🎉 Our 2-month celebration: <b>4 December 2026</b></p>
+<p id="tlabel"></p>
+<div class="timer" id="timer"></div>
+<p>10 years of friendship quietly turned into love, and honestly? It's the best plot twist of my life. ✨</p>
+<button onclick="go(2)">Next, a little game 🎮</button>
+</div></section>
+
+<!-- 3 -->
+<section class="screen"><div class="card">
+<h2>Love Quiz 💘</h2>
+<p id="qq" style="font-weight:700"></p>
+<div class="opts" id="qo"></div>
+<div class="msg" id="qm"></div>
+</div></section>
+
+<!-- 4 -->
+<section class="screen"><div class="card">
+<h2>Different cities, one heart. ❤️</h2>
+<iframe id="map" loading="lazy" allowfullscreen src="https://maps.google.com/maps?saddr=Pune,Maharashtra&daddr=Delhi,India&output=embed"></iframe>
+<div class="opts">
+<button class="alt" onclick="mp('Pune,Maharashtra')">📍 Pune (me)</button>
+<button class="alt" onclick="mp('Delhi,India')">📍 Delhi (you)</button>
+<button class="alt" onclick="mp('r')">🛣️ Both</button></div>
+<p>Pune ➜ Delhi is about <b>1,200 km</b> as the crow flies (around 1,450 km by road). That's a lot of kilometres, but never too far for my heart to find you. 💞</p>
+<p>Distance can slow down trains, not feelings. 🚆❤️</p>
+<button onclick="go(4)">Next ➜</button>
+</div></section>
+
+
+<!-- 6 -->
+<section class="screen"><div class="card">
+<h2>Virtual Hug 🤗</h2>
+<div class="hug" id="hug"><span id="b1">👦</span><span id="b2">👧</span></div>
+<button onclick="hug()">Send me a hug 🤗</button>
+<div class="msg" id="hm"></div>
+<button class="alt" onclick="go(5)">Next ➜</button>
+</div></section>
+
+<!-- 7 -->
+<section class="screen"><div class="card">
+<h2>Secret Love Letter 🔐</h2>
+<div id="lock">
+<p>This letter is only for Rishabh. Hint: it's what this whole website is about. 😉</p>
+<input id="pw" type="password" placeholder="Secret password" onkeydown="if(event.key==='Enter')unlock()">
+<br><button onclick="unlock()">Unlock 💌</button>
+<div class="msg" id="pm"></div>
+</div>
+<div id="letter" style="display:none"></div>
+<button id="ln" class="alt" style="display:none" onclick="go(6)">One last surprise ➜</button>
+</div></section>
+
+<!-- 8 -->
+<section class="screen"><div class="card">
+<h2>Lyrics 🎶</h2>
+<p>Baatein Zaroori Hai,<br>Tera Milna Bhi Zaroori,<br>Maine MitaDeni,<br>Ye Jo Teri Meri Doori..</p>
+<button onclick="toggleMusic()" id="m2">▶️ Play / Pause</button>
+<button class="alt" onclick="go(7)">Final surprise ➜</button>
+</div></section>
+
+<!-- 9 -->
+<section class="screen"><div class="card">
+<h2 id="ft">Will you keep making beautiful memories with me?</h2>
+<div id="fb"><button onclick="yes()">YES 💖</button><button id="no" class="alt" onmouseover="dodge()" ontouchstart="dodge(event)" onclick="dodge()">NO 💔</button></div>
+<p id="fm" style="font-size:1.2rem;font-weight:600;color:#991b1b"></p>
+</div></section>
+
+<canvas id="cf" style="position:fixed;inset:0;pointer-events:none;z-index:15"></canvas>
+
+<script>
+const S=[...document.querySelectorAll('.screen')];let cur=0;
+const $=id=>document.getElementById(id);
+function go(n){S[cur].classList.remove('active');cur=n;S[n].classList.add('active');
+ $('bar').style.width=((n+1)/S.length*100)+'%';$('step').textContent='💗 '+(n+1)+' / '+S.length;
+ if(n===2)startQuiz(); burst(8)}
+go(0);
+
+/* floating hearts & sparkles */
+function fl(e){const d=document.createElement('div');d.className='fl';d.textContent=e||['♥','♥','♥','♡','✦'][Math.random()*5|0];d.style.color='#fff';d.style.opacity='.85';
+ d.style.left=Math.random()*100+'vw';d.style.fontSize=(14+Math.random()*26)+'px';d.style.animationDuration=(5+Math.random()*5)+'s';
+ document.body.appendChild(d);setTimeout(()=>d.remove(),10500)}
+setInterval(fl,700);
+function burst(n,e){for(let i=0;i<n;i++)setTimeout(()=>fl(e),i*80)}
+document.addEventListener('click',e=>{const d=document.createElement('div');d.textContent='♥';d.style.cssText=`color:#fff;position:fixed;left:${e.clientX-10}px;top:${e.clientY-10}px;z-index:30;pointer-events:none;transition:1s;font-size:20px`;
+ document.body.appendChild(d);requestAnimationFrame(()=>{d.style.transform='translateY(-70px)';d.style.opacity=0});setTimeout(()=>d.remove(),1000)});
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+
+/* timer */
+const start=new Date(2026,9,4),ann=new Date(2026,11,4);
+function tick(){const now=new Date();let t=Math.max(0,now-start);
+ $('tlabel').textContent='💞 Time we have been together:';
+ const d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60;
+ $('timer').innerHTML=[[d,'days'],[h,'hrs'],[m,'min'],[s,'sec']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}
+tick();setInterval(tick,1000);
+
+/* quiz */
+const Q=[
+["Who fell in love first?",["Me 🙋‍♂️","Sanika 🙋‍♀️","Both at once 💞"],["Brave of you to admit! Sanika is smiling so hard right now 😳","Hmm, Sanika will neither confirm nor deny 🤭","Soulmates! Correct answer, 10/10 💘"]],
+["Who misses the other person more?",["Me 🥺","Sanika 🙋‍♀️","We both miss each other like crazy 😭"],["Aww, come here, virtual hug loading… 🤗","Sanika misses you every single day, so true! 💗","Long distance is just a test we are passing with flying colours 🏆"]]];
+let qi=0;
+function startQuiz(){qi=0;showQ()}
+function showQ(){const q=Q[qi];$('qq').textContent=`(${qi+1}/${Q.length}) ${q[0]}`;$('qm').textContent='';
+ $('qo').innerHTML='';q[1].forEach((o,i)=>{const b=document.createElement('button');b.textContent=o;
+ const shouldDodge=qi===1?i!==1:i>0;
+ if(shouldDodge){b.onmouseover=e=>dodge(e,b);b.ontouchstart=e=>dodge(e,b);b.onclick=e=>dodge(e,b)}
+ else b.onclick=()=>{$('qm').textContent=q[2][i];burst(10);
+ $('qo').innerHTML='<button>'+(qi<Q.length-1?'Next question ➜':'On to the map ➜')+'</button>';$('qo').firstChild.onclick=()=>{qi++;qi<Q.length?showQ():go(3)}};$('qo').appendChild(b)})}
+
+/* map */
+function mp(k){$('map').src=k==='r'?'https://maps.google.com/maps?saddr=Pune,Maharashtra&daddr=Delhi,India&output=embed':'https://maps.google.com/maps?q='+encodeURIComponent(k)+'&z=10&output=embed'}
+
+function hug(){const h=$('hug');h.classList.add('hugging');burst(25);
+ $('hm').textContent='One giant hug from Pune to Delhi. Close your eyes and imagine I\'m right there with you. ❤️';
+ setTimeout(()=>h.classList.remove('hugging'),4000)}
+
+/* letter */
+const LET=`My dearest Rishu,
+
+We have been friends for 10 years, and somewhere between all those years and all those conversations, you quietly became my favourite person. I never imagined that my oldest friend would become my love, and now I can't imagine anything else.
+
+these two months have been so special. You make ordinary days feel brighter, and you make me smile even on my most tired days.
+
+Some nights that distance feels big. But every time I hear your voice, it shrinks, because my heart already lives where you are.
+
+Thank you for being kind, for being patient, and for being you. You are special to me in ways I can't fully put into words, so I made you this website instead. 😄
+
+I can't wait for the day we finally close the distance and I get to hold your hand for real.
+
+Happy 2 months, my love. I'm yours, always. ❤️
+
+Forever yours bacchaa,
+Sanu 💕`;
+const wrong=["Nope! Even your girlfriend's boyfriend can't guess that 😂 (try again!)","Hmm, that's not it. Hint: four letters, five feelings 💗","Access denied by the Love Police 🚨💋","Almost! Think about what I feel for you 🥰"];let wi=0;
+function unlock(){if($('pw').value.trim().toLowerCase()==='love'){$('lock').style.display='none';const l=$('letter');l.style.display='block';burst(20);
+ let i=0;(function t(){l.textContent=LET.slice(0,i++);l.scrollIntoView({block:'end'});if(i<=LET.length)setTimeout(t,28);else $('ln').style.display='inline-block'})()}
+ else{$('pm').textContent=wrong[wi++%wrong.length];$('pw').value=''}}
+
+/* music (original soft arpeggio via Web Audio) */
+let ac,playing=false,timer,step=0;
+const prog=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]];
+function note(f,t,d,v){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}
+function bar(){const c=prog[step++%4],t=ac.currentTime+.05;
+ [0,1,2,1,2,1,0,1].forEach((k,i)=>note(c[k]*(i%4===3?2:1),t+i*.5,1.6,.09));
+ note(c[0]/2,t,3.5,.12);}
+const au=new Audio('./song.mp3');au.loop=true;au.preload='auto';let fileOK=true;au.addEventListener('error',()=>fileOK=false);
+function setLbl(){$('music').textContent=playing?'⏸️ Pause music':'🎵 Play music'}
+function synth(){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume();bar();timer=setInterval(bar,4000)}
+function toggleMusic(){
+ if(playing){au.pause();clearInterval(timer);if(ac)ac.suspend();playing=false;setLbl();return}
+ playing=true;setLbl();
+ if(fileOK){au.play().catch(()=>{fileOK=false;synth()})}else synth()}
+$('music').onclick=toggleMusic;
+
+/* final */
+let nm=0;const nos=["Nice try 😜","Wrong button, babe!","The NO button is shy 🙈","Are you sure? Think again 🥺","Still no? Sanika is crying 😭","Okay okay, just click YES 💖"];
+function dodge(e,b=$('no')){if(e)e.preventDefault&&e.preventDefault();toast(nos[nm++%nos.length]);
+ b.style.position='fixed';b.style.left=Math.random()*(innerWidth-110)+'px';b.style.top=Math.random()*(innerHeight-60)+'px';b.style.zIndex=25}
+function yes(){$('fb').style.display='none';$('ft').textContent='Happily 2 Months Together, My Love! ❤️';
+ $('fm').innerHTML='I love you, Rishabh! ❤️';
+ $('no').style.display='none';confetti();burst(40)}
+function confetti(){const c=$('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const P=Array.from({length:160},()=>({x:Math.random()*c.width,y:-Math.random()*c.height,r:4+Math.random()*6,v:2+Math.random()*4,c:['#fff','#d81f3f','#ff4d6d','#8b0a2a','#ffe3e8'][Math.random()*5|0],s:Math.random()*2-1}));let f=0;
+ (function a(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.x+=p.s;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*1.6)});if(f++<400)requestAnimationFrame(a);else x.clearRect(0,0,c.width,c.height)})()}
+</script>
+</body>
+</html>
